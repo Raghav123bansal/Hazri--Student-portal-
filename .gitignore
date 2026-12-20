@@ -1,0 +1,13 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# local tooling
+.claude/
+*.tsbuildinfo
+.vercel/
+
+# Built Android app (see README → Android app)
+*.apk
+!downloads/Hazri.apk
