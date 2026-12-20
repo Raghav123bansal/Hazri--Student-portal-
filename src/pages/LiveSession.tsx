@@ -624,9 +624,9 @@ export function LiveSession() {
               <motion.div
                 key={token}
                 style={{ gridArea: "1 / 1" }}
-                initial={{ opacity: 0, rotateY: -70, scale: 0.92, filter: "blur(4px)" }}
-                animate={{ opacity: 1, rotateY: 0, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, rotateY: 70, scale: 0.92, filter: "blur(4px)" }}
+                initial={{ opacity: 0, rotateY: -70, scale: 0.92 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                exit={{ opacity: 0, rotateY: 70, scale: 0.92 }}
                 transition={{ duration: 0.2, ease: EASE_OUT }}
                 className="w-full"
               >

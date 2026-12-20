@@ -189,7 +189,7 @@ export function Dashboard() {
                 <div className="flex flex-wrap items-center gap-2 text-sm">
                   <motion.span
                     animate={{ rotate: [0, -12, 12, -6, 0] }}
-                    transition={{ duration: 0.8, delay: 1.2, repeat: Infinity, repeatDelay: 4 }}
+                    transition={{ duration: 0.7, delay: 0.4 }}
                     className="inline-flex"
                   >
                     <TriangleExclamationPoint size={16} className="text-rose-500" />

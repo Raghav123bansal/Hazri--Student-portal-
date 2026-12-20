@@ -134,7 +134,6 @@ export function Ring({
   const c = 2 * Math.PI * r;
   const v = Math.max(0, Math.min(100, value));
   const markerAngle = marker != null ? (marker / 100) * 2 * Math.PI - Math.PI / 2 : 0;
-  const glow = color.startsWith("#") ? `drop-shadow(0 0 ${Math.max(3, stroke / 2)}px ${color}55)` : undefined;
   return (
     <div ref={ref} className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90 overflow-visible" aria-hidden>
@@ -151,7 +150,7 @@ export function Ring({
           initial={{ strokeDashoffset: c }}
           animate={{ strokeDashoffset: inView ? c * (1 - v / 100) : c }}
           transition={{ duration: 0.3, ease: EASE_OUT }}
-          style={{ transition: "stroke 0.4s", filter: glow }}
+          style={{ transition: "stroke 0.4s" }}
         />
       </svg>
       {marker != null && (

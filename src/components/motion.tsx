@@ -125,9 +125,9 @@ export function RollingNumber({ value, className }: { value: number | string; cl
           key={String(value)}
           custom={dir}
           variants={{
-            enter: (d: number) => ({ y: `${d * 90}%`, opacity: 0, filter: "blur(2px)" }),
-            center: { y: "0%", opacity: 1, filter: "blur(0px)" },
-            exit: (d: number) => ({ y: `${-d * 90}%`, opacity: 0, filter: "blur(2px)" }),
+            enter: (d: number) => ({ y: `${d * 90}%`, opacity: 0 }),
+            center: { y: "0%", opacity: 1 },
+            exit: (d: number) => ({ y: `${-d * 90}%`, opacity: 0 }),
           }}
           initial="enter"
           animate="center"

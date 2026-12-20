@@ -314,8 +314,8 @@ export function ScanAttendance() {
                   {phase === "scanning" && (
                     <motion.div
                       key="qr"
-                      initial={{ opacity: 0, scale: 1.25, filter: "blur(10px)" }}
-                      animate={{ opacity: 0.92, scale: 1, filter: "blur(0px)" }}
+                      initial={{ opacity: 0, scale: 1.15 }}
+                      animate={{ opacity: 0.92, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.3, ease: EASE_OUT }}
                       className="absolute inset-[18%] grid place-items-center rounded-xl bg-white p-2"

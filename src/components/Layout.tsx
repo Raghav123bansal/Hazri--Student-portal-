@@ -123,9 +123,9 @@ function SidebarContent({ group, onNavigate }: { group: string; onNavigate?: () 
                 {g.items.map((item, i) => (
                   <motion.div
                     key={item.to}
-                    initial={{ opacity: 0, x: -12 }}
+                    initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.08 + (gi * 5 + i) * 0.04, duration: 0.18, ease: EASE_OUT }}
+                    transition={{ delay: Math.min((gi * 5 + i) * 0.015, 0.12), duration: 0.14, ease: EASE_OUT }}
                   >
                     <NavLink
                       to={item.to}
