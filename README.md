@@ -8,11 +8,11 @@ Hazri is a smart college attendance portal for students, faculty and admins. Stu
 
 | Dashboard | 75% Planner |
 | --- | --- |
-| ![Dashboard](docs/screenshots/dashboard.png) | ![75% Planner](docs/screenshots/planner.png) |
+| ![Dashboard](docs/screenshots/dashboard-guest.png) | ![75% Planner](docs/screenshots/planner-guest.png) |
 
 | Hour-wise attendance | Marks & Grades |
 | --- | --- |
-| ![Hour-wise attendance](docs/screenshots/hour-wise.png) | ![Marks and grades](docs/screenshots/marks.png) |
+| ![Hour-wise attendance](docs/screenshots/hour-wise-guest.png) | ![Marks and grades](docs/screenshots/marks-guest.png) |
 
 ## Highlights
 
