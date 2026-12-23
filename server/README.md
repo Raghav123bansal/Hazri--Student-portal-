@@ -82,7 +82,7 @@ have a throwaway disk, so a demo database reseeds itself on every restart.
 ### Demo mode vs real mode
 
 By default the server is in **demo mode**: a request with no token acts as
-the demo student (Naman, `24CSE042`), like the mock. Faculty actions always
+the demo student (Guest, `24CSE042`), like the mock. Faculty actions always
 need a faculty token. Get one with `POST /api/auth/demo {"role":"faculty","id":"f2"}`,
 or sign in with an ID and password. Demo IDs are the student rolls
 (`24CSE001` … `24CSE060`) and faculty `f1` … `f6`; passwords come from the environment variables above (local demo only; never use the defaults in production).

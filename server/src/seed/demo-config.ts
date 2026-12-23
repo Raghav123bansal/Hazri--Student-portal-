@@ -57,7 +57,7 @@ export function demoSemester(today: Date) {
 }
 
 export const STUDENT = {
-  name: "Naman Sharma",
+  name: "Guest",
   roll: "24CSE042",
   program: "B.Tech CSE",
   section: "CSE-A",

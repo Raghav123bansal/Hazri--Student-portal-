@@ -61,13 +61,13 @@ export const SEMESTER = {
 };
 
 export const STUDENT = {
-  name: "Naman Sharma",
-  firstName: "Naman",
+  name: "Guest",
+  firstName: "Guest",
   roll: "24CSE042",
   program: "B.Tech CSE",
   section: "CSE-A",
   semester: 5,
-  initials: "NS",
+  initials: "G",
 };
 
 export const PERIODS: Period[] = [
@@ -120,7 +120,7 @@ export const HOLIDAYS: { week: number; weekday: number; label: string }[] = [
   { week: 12, weekday: 5, label: "Tech fest" },
 ];
 
-/** Naman's own events that shape his record. */
+/** The demo student's own events that shape his record. */
 export const STUDENT_EVENTS = {
   /** week 10, Mon–Wed: down with fever */
   sick: { week: 10, weekdays: [1, 2, 3], label: "Medical (fever)" },
