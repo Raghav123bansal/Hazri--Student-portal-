@@ -4,20 +4,15 @@
 
 Hazri is a smart college attendance portal for students, faculty and admins. Students can track attendance hour by hour, see exactly how many classes they can skip or must attend to stay above 75%, and check internal marks. Faculty get a proxy-resistant QR attendance flow and per-faculty analytics.
 
-<!-- TODO: add 3-4 screenshots below (dashboard, hour-wise grid, 75% planner, live QR
-     session), e.g. docs/screenshots/dashboard.png, and uncomment the Screenshots section. -->
-
-<!--
 ## Screenshots
 
 | Dashboard | 75% Planner |
 | --- | --- |
 | ![Dashboard](docs/screenshots/dashboard.png) | ![75% Planner](docs/screenshots/planner.png) |
 
-| Hour-wise attendance | Live QR session |
+| Hour-wise attendance | Marks & Grades |
 | --- | --- |
-| ![Hour-wise](docs/screenshots/hour-wise.png) | ![Live QR](docs/screenshots/live-qr.png) |
--->
+| ![Hour-wise attendance](docs/screenshots/hour-wise.png) | ![Marks and grades](docs/screenshots/marks.png) |
 
 ## Highlights
 
