@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { GraduationCap, KeyRound, LoaderCircle, LogIn, ShieldCheck, Sparkles, UserRound, Users } from "lucide-react";
-import { ROLE_HOME, ROLE_PAGES, signInWithGoogle, signInWithPassword, type AuthSession } from "../data/source";
+import { ROLE_HOME, ROLE_PAGES, signInAsDemo, signInWithGoogle, signInWithPassword, type AuthSession } from "../data/source";
 import { auth } from "../data/api";
 import { warmPage } from "../lib/pages";
 import { IS_NATIVE } from "../lib/native";
@@ -17,7 +17,6 @@ const WHO: Record<Who, { label: string; idLabel: string; placeholder: string; ic
   admin: { label: "Admin", idLabel: "Admin ID", placeholder: "admin", icon: ShieldCheck },
 };
 
-/** Seeded demo accounts (see server/README.md), so anyone can try each role in one click. */
 // Minimal typing for Google Identity Services.
 interface GoogleId {
   initialize(o: { client_id: string; callback: (r: { credential: string }) => void; ux_mode?: "popup" }): void;
@@ -141,7 +140,7 @@ export function Login() {
         </div>
 
         <div className="rounded-3xl border border-line bg-surface p-6 shadow-2xl shadow-indigo-500/5 sm:p-7">
-          <h1 className="text-lg font-bold text-ink">Sign in</h1>
+          <h1 className="text-lg font-bold text-ink">{signup ? "Create account" : "Sign in"}</h1>
           <p className="mt-1 text-[13px] text-muted">Students, faculty and admins each see their own workspace.</p>
 
           <div className="mt-5">
@@ -285,20 +284,30 @@ export function Login() {
           </form>
           )}
 
-          {!IS_NATIVE && (
-          <div className="my-5 flex items-center gap-3 text-[11px] font-semibold tracking-wider text-muted uppercase">
-            <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
-          </div>
+          {!signup && (
+            <button
+              type="button"
+              onClick={() => signInAsDemo()}
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-primary/40 bg-primary/10 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary/15"
+            >
+              <Sparkles size={16} /> Try the demo — no account needed
+            </button>
+          )}
+          {!signup && (
+            <p className="mt-2 text-center text-[12px] text-muted">
+              Explore the dashboard, hour-wise attendance and 75% planner with sample data.
+            </p>
           )}
 
-          {IS_NATIVE ? null : googleId ? (
-            <div className="flex justify-center">
-              <div ref={googleBtn} className={cx("w-full max-w-[360px]", busy === "google" && "pointer-events-none opacity-60")} />
-            </div>
-          ) : (
-            <p className="rounded-xl border border-dashed border-line px-3 py-2.5 text-center text-[12px] text-muted">
-              {googleId === undefined ? "Checking sign-in options…" : "Google sign-in appears here once the server has a GOOGLE_CLIENT_ID."}
-            </p>
+          {!IS_NATIVE && googleId && (
+            <>
+              <div className="my-5 flex items-center gap-3 text-[11px] font-semibold tracking-wider text-muted uppercase">
+                <span className="h-px flex-1 bg-line" /> or <span className="h-px flex-1 bg-line" />
+              </div>
+              <div className="flex justify-center">
+                <div ref={googleBtn} className={cx("w-full max-w-[360px]", busy === "google" && "pointer-events-none opacity-60")} />
+              </div>
+            </>
           )}
 
         </div>

@@ -11,3 +11,8 @@ dist
 # Built Android app (see README → Android app)
 *.apk
 !downloads/Hazri.apk
+
+# secrets (the Android file only holds the public API URL)
+.env*
+!.env.example
+!.env.android

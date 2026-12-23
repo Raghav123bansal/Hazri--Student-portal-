@@ -63,7 +63,7 @@ const TABLES_IN_DELETE_ORDER = [
   "students",
 ];
 
-/** Make sure at least one admin can sign in (admin / ADMIN_PASSWORD, default admin123). Reseeding keeps admins. */
+/** Make sure at least one admin can sign in (admin / ADMIN_PASSWORD, default set-via-env). Reseeding keeps admins. */
 export function ensureAdmin(db: DB): void {
   const row = db.prepare("SELECT COUNT(*) AS n FROM admins").get() as { n: number };
   if (Number(row.n) === 0) db.prepare("INSERT INTO admins (id, name, password_hash) VALUES (?, ?, ?)").run("admin", "Administrator", hashPassword(DEMO_ADMIN_PASSWORD));

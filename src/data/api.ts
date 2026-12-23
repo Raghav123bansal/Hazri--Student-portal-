@@ -39,6 +39,8 @@ export interface AuthSession {
   id: string;
   name: string;
   email?: string;
+  /** One-click demo session: sample data only, no server account behind it. */
+  demo?: boolean;
 }
 
 const SESSION_KEY = "hazri-session";
@@ -317,6 +319,8 @@ export async function fetchSnapshot(): Promise<
   { snapshot: Snapshot; reason?: undefined; needsLogin?: false } | { snapshot: null; reason: string; needsLogin: boolean }
 > {
   if (USE_MOCK) return { snapshot: null, reason: "VITE_DATA=mock", needsLogin: false };
+  // Demo sessions never touch the API: the built-in sample data is the product tour.
+  if (session?.demo) return { snapshot: null, reason: "demo mode", needsLogin: false };
   try {
     const s = await api<Snapshot>("/api/snapshot", { timeoutMs: SNAPSHOT_TIMEOUT_MS });
     if (!s?.config || !Array.isArray(s.sessions)) return { snapshot: null, reason: "unexpected response from /api/snapshot", needsLogin: false };

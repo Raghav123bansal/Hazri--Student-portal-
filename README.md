@@ -1,14 +1,11 @@
 # Hazri — Smart Attendance Portal
 
-**Live demo:** https://hazri-student-portal.vercel.app/
+**Live demo:** https://hazri-student-portal.vercel.app/ — click **Try the demo** on the sign-in page to explore with sample data, no account needed.
 
 Hazri is a smart college attendance portal for students, faculty and admins. Students can track attendance hour by hour, see exactly how many classes they can skip or must attend to stay above 75%, and check internal marks. Faculty get a proxy-resistant QR attendance flow and per-faculty analytics.
 
-<!-- TODO before sharing widely:
-  1. Add a one-click demo / demo login on the live site and mention it here.
-  2. Add 3-4 screenshots below (dashboard, hour-wise grid, 75% planner, live QR session),
-     e.g. docs/screenshots/dashboard.png, and uncomment the Screenshots section.
--->
+<!-- TODO: add 3-4 screenshots below (dashboard, hour-wise grid, 75% planner, live QR
+     session), e.g. docs/screenshots/dashboard.png, and uncomment the Screenshots section. -->
 
 <!--
 ## Screenshots

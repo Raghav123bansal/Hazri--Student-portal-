@@ -240,6 +240,13 @@ export async function signInWithGoogle(credential: string): Promise<AuthSession>
   return opened(await auth.google(credential));
 }
 
+/** One-click demo for visitors/recruiters: sample data, no account, nothing real is exposed. */
+export function signInAsDemo(): void {
+  setSession({ token: "demo", role: "student", id: "demo", name: "Demo Student", demo: true });
+  // Full reload so any previously loaded real snapshot is replaced by the sample data.
+  window.location.assign("/");
+}
+
 export function signOut(): void {
   setSession(null);
   notify();

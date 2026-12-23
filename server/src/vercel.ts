@@ -15,7 +15,8 @@ import { bumpVersion, openDb, type DB } from "./db.ts";
 import { ensureAdmin, isSeeded, removeDemoStudents, seedDemo } from "./seed/seed.ts";
 import { catchUp } from "./clock.ts";
 import { createHandler } from "./app.ts";
-import { authSecret, hashPassword } from "./auth.ts";
+import { authSecret, hashPassword, verifyPassword } from "./auth.ts";
+import { DEMO_ADMIN_PASSWORD, DEMO_FACULTY_PASSWORD, DEMO_STUDENT_PASSWORD } from "./seed/demo-config.ts";
 import { randomBytes } from "node:crypto";
 import { persistent, pull, push, sinceCheck } from "./persist.ts";
 import { sendJson } from "./http.ts";
@@ -44,16 +45,43 @@ function open(bytes?: Buffer | null) {
 }
 
 /**
+ * Replace any account still using a published demo password with a random one.
+ * Covers databases seeded before this hardening existed. Returns how many changed.
+ */
+function scrubDefaultPasswords(d: DB): number {
+  const defaults = [DEMO_ADMIN_PASSWORD, DEMO_FACULTY_PASSWORD, DEMO_STUDENT_PASSWORD];
+  const checked = new Map<string, boolean>();
+  const isDefault = (hash: string | null): boolean => {
+    if (!hash) return false;
+    if (!checked.has(hash)) checked.set(hash, defaults.some((pw) => verifyPassword(pw, hash)));
+    return checked.get(hash)!;
+  };
+  let changed = 0;
+  for (const [table, key] of [["admins", "id"], ["faculty", "id"], ["students", "idx"]] as const) {
+    const rows = d.prepare(`SELECT ${key} AS k, password_hash AS hash FROM ${table}`).all() as { k: string | number; hash: string | null }[];
+    for (const row of rows) {
+      if (!isDefault(row.hash)) continue;
+      d.prepare(`UPDATE ${table} SET password_hash = ? WHERE ${key} = ?`).run(
+        hashPassword(randomBytes(18).toString("base64url")),
+        row.k,
+      );
+      changed++;
+    }
+  }
+  return changed;
+}
+
+/**
  * First start ever: the class, faculty and an admin, with no demo students.
- * With saved storage the data is real, so the published demo passwords
- * (admin123, faculty123) are replaced with random ones: admins sign in with
- * Google (ADMIN_EMAILS) and set passwords in the Admin panel.
+ * The published demo passwords are replaced with random ones (with or without
+ * saved storage): admins sign in with Google (ADMIN_EMAILS) and set passwords
+ * in the Admin panel. Visitors use the frontend's sample-data demo instead.
  */
 function freshStart(d: DB) {
   const first = !isSeeded(d);
   if (first) seedDemo(d);
   ensureAdmin(d);
-  if (first && persistent()) {
+  if (first) {
     removeDemoStudents(d);
     for (const t of ["admins", "faculty"]) {
       for (const { id } of d.prepare(`SELECT id FROM ${t}`).all() as { id: string }[]) {
@@ -68,6 +96,7 @@ async function init() {
   const saved = persistent() ? await pull() : null;
   if (saved) {
     open(saved);
+    if (scrubDefaultPasswords(db!) > 0) await push(db!);
     return;
   }
   open();

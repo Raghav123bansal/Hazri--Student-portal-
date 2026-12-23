@@ -74,10 +74,10 @@ have a throwaway disk, so a demo database reseeds itself on every restart.
 | `CAMPUS_LAT`, `CAMPUS_LNG` | unset | Fallback geofence centre when the faculty starts a class without location |
 | `QR_GRACE_S` | `20` | How long a QR code/typed code is still accepted after it leaves the screen |
 | `QR_STRICT` | off | Strict QR timing without requiring auth |
-| `DEMO_STUDENT_PASSWORD`, `DEMO_FACULTY_PASSWORD` | `student123`, `faculty123` | Seeded demo passwords |
+| `DEMO_STUDENT_PASSWORD`, `DEMO_FACULTY_PASSWORD` | `set-via-env`, `set-via-env` | Seeded demo passwords |
 | `GOOGLE_CLIENT_ID` | unset | OAuth Web client ID; enables Continue with Google |
 | `ADMIN_EMAILS` | unset | Google emails that may sign in as the admin |
-| `ADMIN_PASSWORD` | `admin123` | Password of the `admin` account created when no admin exists. Change it in production |
+| `ADMIN_PASSWORD` | `set-via-env` | Password of the `admin` account created when no admin exists. Change it in production |
 
 ### Demo mode vs real mode
 
@@ -85,7 +85,7 @@ By default the server is in **demo mode**: a request with no token acts as
 the demo student (Naman, `24CSE042`), like the mock. Faculty actions always
 need a faculty token. Get one with `POST /api/auth/demo {"role":"faculty","id":"f2"}`,
 or sign in with an ID and password. Demo IDs are the student rolls
-(`24CSE001` … `24CSE060`) and faculty `f1` … `f6`; passwords are in the table above.
+(`24CSE001` … `24CSE060`) and faculty `f1` … `f6`; passwords come from the environment variables above (local demo only; never use the defaults in production).
 
 With `AUTH_REQUIRED=1` the demo shortcuts are off, students only see
 their own records (classmates in class lists become "Student N"), and QR codes
@@ -94,7 +94,8 @@ can only be opened from 10 minutes before a period until it ends.
 ## Sign-in and Google
 
 The frontend opens on a sign-in page whenever it's talking to this API: password sign-in
-(student roll, faculty id or admin id), **Continue with Google**, and one-click demo accounts.
+(student roll, faculty id or admin id), **Continue with Google**, and a one-click demo
+that explores sample data in the browser without touching real records.
 Each role only sees its own pages (students: their attendance, planner, marks and QR scan;
 faculty: Live QR and analytics; admins: everything faculty see plus the Admin panel).
 
@@ -297,7 +298,7 @@ assumes you attend every class except the leave days.
 
 ### Admin (admin token required)
 
-Sign in with `POST /api/auth/login {"id":"admin","password":"admin123"}`, or with
+Sign in with `POST /api/auth/login {"id":"admin","password":"set-via-env"}`, or with
 `POST /api/auth/demo {"role":"admin"}` in demo mode. An admin can also use every faculty endpoint
 (mark or cancel any class, enter marks for any subject, run any live QR class, reset phones). Every admin
 change is written to the audit log.
